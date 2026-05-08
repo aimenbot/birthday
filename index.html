@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Movie</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ✅ FIXED BODY (SCROLL WORKS) */
+body{
+  margin:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  min-height:100vh;
+  background: radial-gradient(circle, #1a001a, #000000);
+  color:white;
+  font-family:'Poppins', sans-serif;
+}
+
+/* INTRO */
+
+#intro{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+#intro h1{
+  font-size:26px;
+  letter-spacing:2px;
+}
+
+#intro button{
+  margin-top:20px;
+  padding:15px 35px;
+  border:none;
+  border-radius:30px;
+  background:#ff4da6;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#intro button:hover{
+  transform:scale(1.1);
+}
+
+/* MAIN */
+
+#main{
+  display:none;
+  text-align:center;
+  padding:100px 20px 200px 20px;
+  position:relative;
+  z-index:2;
+}
+
+/* TITLE */
+
+.title{
+  font-size:60px;
+  color:#ff66cc;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{
+    text-shadow:0 0 10px #ff66cc;
+  }
+  to{
+    text-shadow:0 0 40px #ff99dd;
+  }
+}
+
+/* MESSAGE */
+
+#msg{
+  font-size:20px;
+  margin-top:25px;
+  min-height:200px;
+  white-space:pre-line;
+  line-height:1.8;
+  color:white;
+  max-width:90%;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* PARTICLES */
+
+.particle{
+  position:fixed;
+  top:0;
+  left:0;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.5;
+  animation: fall linear infinite;
+  z-index:0;
+}
+
+@keyframes fall{
+  from{ transform:translateY(-10vh); }
+  to{ transform:translateY(110vh); }
+}
+
+/* FIREWORKS */
+
+.firework{
+  position:fixed;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  animation: explode 1s ease-out forwards;
+  z-index:999;
+}
+
+@keyframes explode{
+  0%{
+    transform:scale(1);
+    opacity:1;
+  }
+  100%{
+    transform:scale(15);
+    opacity:0;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+
+  <h1>🎬 From your DUSSSST girl...</h1>
+
+  <button onclick="start()">Play 💖</button>
+
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+  <h1 class="title">
+    Happy Birthday 🎂
+  </h1>
+
+  <div id="msg"></div>
+
+</div>
+
+<script>
+
+function start(){
+
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+
+  let music = document.getElementById("music");
+
+  music.play().catch(()=>{});
+
+  typeMessage();
+
+  setInterval(createParticles,120);
+  setInterval(createFirework,900);
+}
+
+/* MESSAGE */
+
+let text =
+"To the most beautiful soul... ✨\n\n" +
+
+"Happy Birthday, Ridma Aimen 🎂🤍🩷\n\n" +
+
+"I love you ❤️💙💜\n\n" +
+
+"Je t’aime 🇫🇷\n" +
+"Ich liebe dich 🇩🇪\n" +
+"Ti amo 🇮🇹\n" +
+"Amo-te 🇵🇹\n" +
+"사랑해 🇰🇷\n" +
+"愛してる 🇯🇵\n\n" +
+
+"मैं तुमसे प्यार करती हूँ ❤️\n" +
+"میں تم سے محبت کرتی ہوں 💚\n\n" +
+
+"Thank you for existing in my world 🌌💫\n\n" +
+
+"I love you tan 90 ❤️";
+
+let i = 0;
+
+function typeMessage(){
+
+  if(i < text.length){
+
+    document.getElementById("msg").innerHTML += text[i];
+
+    i++;
+
+    setTimeout(typeMessage,40);
+  }
+}
+
+/* PARTICLES */
+
+function createParticles(){
+
+  let p = document.createElement("div");
+
+  p.classList.add("particle");
+
+  p.style.left = Math.random()*100 + "vw";
+
+  p.style.animationDuration =
+    (Math.random()*3+2)+"s";
+
+  document.body.appendChild(p);
+
+  setTimeout(()=>p.remove(),5000);
+}
+
+/* FIREWORKS */
+
+function createFirework(){
+
+  let colors = [
+    "#ff4da6",
+    "#ff66cc",
+    "#ffffff",
+    "#ffb3d9",
+    "#ff1a75",
+    "#ffd700",
+    "#66ccff"
+  ];
+
+  for(let i=0;i<20;i++){
+
+    let f = document.createElement("div");
+
+    f.classList.add("firework");
+
+    f.style.left = Math.random()*100 + "vw";
+    f.style.top = Math.random()*20 + "vh";
+
+    f.style.background =
+      colors[Math.floor(Math.random()*colors.length)];
+
+    document.body.appendChild(f);
+
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+</script>
+
+</body>
+</html>
